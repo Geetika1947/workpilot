@@ -1,0 +1,783 @@
+<!--
+================================================================================
+File: static/index.html
+Project: WorkPilot (AI Work Planner)
+Purpose:
+    Dynamic, per-user single-page HTML shell for WorkPilot (no build step).
+    Phases implemented in this shell:
+      - Phase 1: Login-first screen ("Continue with Google", "Try demo", and
+                 automatic "Local profile" fallback). No tasks or fake data
+                 are visible before sign-in. Demo mode shows a persistent
+                 "DEMO DATA, not saved" banner.
+      - Phase 2: Profile & Settings drawer opened from the top-right profile
+                 icon (display name, email, photo, timezone, work hours, focus
+                 & break lengths, max focus hours, default priority, overload
+                 alert, light/dark theme, Connected sources, Log out, Delete
+                 my WorkPilot data with confirm step).
+      - Phase 3 & 4: Inbox (source selector, project name, paste box,
+                 .json/.txt/.md/.ics upload, Process -> Review/Edit/Remove/
+                 Confirm), Tasks, Today (dynamic work hours + overload alert),
+                 and Memory (running summaries + Copy context).
+      - Phase 5: Minimal-scope Google Calendar, Gmail, and Google Tasks actions.
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkPilot — AI Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- ========================================================================
+       PHASE 1: LOGIN-FIRST SCREEN (No tasks, no fake data visible here)
+       ======================================================================== -->
+  <section id="login-screen" class="login-screen" aria-label="Sign in to WorkPilot">
+    <div class="login-card card-surface">
+      <div class="login-brand">
+        <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="url(#wp-login-grad)" />
+          <path d="M9 16.5L13.5 21L23 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="22.5" cy="21" r="2.2" fill="#ADC7FF" />
+          <defs>
+            <linearGradient id="wp-login-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#1A73E8" />
+              <stop offset="1" stop-color="#005BBF" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div>
+          <h1 class="headline-lg">WorkPilot</h1>
+          <span class="brand-pill">AI Command Center</span>
+        </div>
+      </div>
+
+      <p class="login-subtitle">
+        Turn scattered AI chats, emails, and meeting notes into a focused daily plan powered by Google Gemini.
+      </p>
+
+      <div id="login-notice" class="notice-box hidden" role="status"></div>
+
+      <div class="login-actions">
+        <button id="btn-google-login" class="pill-btn pill-btn-primary pill-btn-full pill-btn-cta" type="button">
+          <span class="material-symbols-outlined icon-sm">login</span>
+          <span>Continue with Google</span>
+        </button>
+
+        <button id="btn-try-demo" class="pill-btn pill-btn-outlined pill-btn-full" type="button">
+          <span class="material-symbols-outlined icon-sm">visibility</span>
+          <span>Try demo</span>
+        </button>
+      </div>
+
+      <!-- Fallback Local Profile Login (shown automatically if Firebase config is missing or sign-in fails) -->
+      <div id="local-login-panel" class="local-login-panel hidden">
+        <div class="divider-label"><span>Local profile</span></div>
+        <form id="local-login-form" class="local-login-form">
+          <div class="field-group">
+            <label for="local-name-input" class="label-caps">Display Name</label>
+            <input id="local-name-input" class="text-input" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field-group">
+            <label for="local-email-input" class="label-caps">Email</label>
+            <input id="local-email-input" class="text-input" type="email" placeholder="you@example.com" required />
+          </div>
+          <button type="submit" class="pill-btn pill-btn-tonal-strong pill-btn-full">
+            Continue with Local Profile
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       AUTHENTICATED WORKSPACE SHELL (Hidden until login or Try demo)
+       ======================================================================== -->
+  <div id="app-shell" class="hidden">
+    <!-- Persistent Demo Mode Banner -->
+    <div id="demo-banner" class="demo-banner hidden" role="alert">
+      <div class="demo-banner-inner">
+        <span class="material-symbols-outlined icon-sm">science</span>
+        <strong>DEMO DATA, not saved</strong>
+        <span>— Sample data loaded from <code>data/demo/</code>. Nothing is written to real user storage.</span>
+      </div>
+      <div class="demo-banner-actions">
+        <button id="demo-reset-btn" class="chip-mini" type="button">Reset sample</button>
+        <button id="demo-exit-btn" class="chip-mini" type="button">Sign in</button>
+      </div>
+    </div>
+
+    <!-- Fixed Top Command Header -->
+    <header class="top-header" id="top-header">
+      <div class="top-header-inner">
+        <div class="brand-cluster">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="9" fill="url(#wp-grad)" />
+              <path d="M9 16.5L13.5 21L23 11.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="22.5" cy="21" r="2.2" fill="#ADC7FF" />
+              <defs>
+                <linearGradient id="wp-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1A73E8" />
+                  <stop offset="1" stop-color="#005BBF" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">WorkPilot</span>
+          <span class="brand-pill">AI Command Center</span>
+        </div>
+
+        <div class="header-search-wrap">
+          <div class="header-search">
+            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+            <input
+              id="global-search-input"
+              type="text"
+              placeholder="Cmd + K to filter tasks &amp; project memory..."
+              autocomplete="off"
+            />
+            <kbd class="kbd-badge">⌘K</kbd>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="header-guide-btn" class="pill-btn pill-btn-tonal" type="button" title="How WorkPilot works">
+            <span class="material-symbols-outlined icon-sm text-primary">help</span>
+            <span>Guide</span>
+          </button>
+          <button id="header-replan-shortcut" class="pill-btn pill-btn-tonal hide-md" type="button" title="Jump to Today">
+            <span class="material-symbols-outlined icon-sm text-secondary">schedule</span>
+            <span id="header-hours-label">9:00 – 18:00</span>
+          </button>
+          <button id="header-memory-pill" class="pill-btn pill-btn-memory hide-sm" type="button">
+            <span class="material-symbols-outlined icon-sm text-primary">psychology</span>
+            <span id="header-memory-summary">Work Memory: 0 projects</span>
+          </button>
+          <button id="profile-open-btn" class="profile-trigger" type="button" title="Profile &amp; Settings" aria-label="Open Profile and Settings">
+            <img id="header-avatar-img" class="avatar-img hidden" alt="Profile photo" />
+            <span id="header-avatar-initials" class="avatar-badge">WP</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fixed Left Navigation Rail -->
+    <aside class="left-sidebar" id="left-sidebar" aria-label="Primary Navigation">
+      <nav class="nav-list" id="primary-nav">
+        <button class="nav-item" data-screen="inbox" type="button">
+          <span class="material-symbols-outlined nav-icon">all_inbox</span>
+          <span class="nav-label">Inbox</span>
+          <span class="nav-badge" id="nav-badge-inbox">Capture</span>
+        </button>
+        <button class="nav-item active" data-screen="tasks" type="button" aria-current="page">
+          <span class="material-symbols-outlined nav-icon">task_alt</span>
+          <span class="nav-label">Tasks</span>
+          <span class="nav-badge" id="nav-badge-tasks">0</span>
+        </button>
+        <button class="nav-item" data-screen="today" type="button">
+          <span class="material-symbols-outlined nav-icon">calendar_today</span>
+          <span class="nav-label">Today</span>
+          <span class="nav-badge" id="nav-badge-today">Plan</span>
+        </button>
+        <button class="nav-item" data-screen="memory" type="button">
+          <span class="material-symbols-outlined nav-icon">memory</span>
+          <span class="nav-label">Memory</span>
+          <span class="nav-badge" id="nav-badge-memory">0</span>
+        </button>
+      </nav>
+
+      <div class="sync-status-card">
+        <div class="sync-status-header">
+          <span class="label-caps">Workspace</span>
+          <span class="status-dot" aria-hidden="true"></span>
+        </div>
+        <p class="sync-status-copy" id="sidebar-user-caption">Signed in</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Canvas -->
+    <div class="workspace-shell" id="workspace-shell">
+      <main class="main-canvas">
+        <div class="canvas-container">
+          <!-- Synthesis Hero Strip -->
+          <section class="synthesis-banner" aria-label="AI Work Synthesis">
+            <div class="synthesis-glow" aria-hidden="true"></div>
+            <div class="synthesis-content">
+              <div class="synthesis-left">
+                <div class="synthesis-icon-box">
+                  <span class="material-symbols-outlined icon-filled">psychology</span>
+                </div>
+                <div class="synthesis-text-group">
+                  <div class="synthesis-title-row">
+                    <h2 class="headline-md">AI Work Memory Synthesis</h2>
+                    <span class="status-pill status-pill-success">
+                      <span class="pulse-dot"></span>
+                      Gemini Ready
+                    </span>
+                    <span class="status-pill status-pill-neutral" id="banner-date-pill">Today</span>
+                  </div>
+                  <p class="synthesis-description" id="banner-synthesis-copy">
+                    Paste something into Inbox or connect Gmail and Calendar to plan your workday.
+                  </p>
+                </div>
+              </div>
+
+              <div class="metrics-cluster">
+                <div class="metric-tile">
+                  <span class="label-caps">Active Queue</span>
+                  <div class="metric-value-row">
+                    <span class="metric-value" id="metric-todo-count">0 Open</span>
+                    <span class="metric-sub text-secondary" id="metric-done-label">0 done</span>
+                  </div>
+                </div>
+                <div class="metric-tile">
+                  <span class="label-caps">Focus Preserved</span>
+                  <div class="metric-value-row">
+                    <span class="metric-value text-primary" id="metric-focus-time">0h 00m</span>
+                    <span class="material-symbols-outlined icon-xs text-primary">shield</span>
+                  </div>
+                </div>
+                <div class="metric-tile metric-tile-risk">
+                  <span class="label-caps text-risk-label">Slipped / High</span>
+                  <div class="metric-value-row">
+                    <span class="metric-value text-tertiary" id="metric-risk-count">0 Tasks</span>
+                    <span class="material-symbols-outlined icon-xs text-tertiary">warning</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 1: INBOX (Phase 3 & 4 & 5)
+               ================================================================ -->
+          <section id="screen-inbox" class="screen-panel hidden" aria-labelledby="inbox-heading">
+            <div class="inbox-grid">
+              <div class="card-surface inbox-composer-card">
+                <div class="section-header-row">
+                  <div>
+                    <h2 id="inbox-heading" class="headline-md">Inbox Capture &amp; Extraction</h2>
+                    <p class="body-md text-muted">
+                      Paste AI chats, emails, or meeting notes, or upload <code>.json</code>, <code>.txt</code>, <code>.md</code>, or <code>.ics</code> files. Review every extracted task before saving.
+                    </p>
+                  </div>
+                  <button type="button" id="inbox-fetch-gmail-btn" class="pill-btn pill-btn-outlined">
+                    <span class="material-symbols-outlined icon-sm">mail</span>
+                    <span>Fetch recent emails</span>
+                  </button>
+                </div>
+
+                <!-- Source Selector + Project Name -->
+                <div class="inbox-meta-row">
+                  <div class="field-group">
+                    <span class="label-caps">Source Channel</span>
+                    <div class="source-selector" id="inbox-source-group" role="radiogroup" aria-label="Inbox Source">
+                      <button type="button" class="source-chip active" data-source="AI chat" role="radio" aria-checked="true">
+                        <span class="material-symbols-outlined icon-sm">smart_toy</span>
+                        <span>AI chat</span>
+                      </button>
+                      <button type="button" class="source-chip" data-source="Email" role="radio" aria-checked="false">
+                        <span class="material-symbols-outlined icon-sm">mail</span>
+                        <span>Email</span>
+                      </button>
+                      <button type="button" class="source-chip" data-source="Meeting notes" role="radio" aria-checked="false">
+                        <span class="material-symbols-outlined icon-sm">groups</span>
+                        <span>Meeting notes</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="field-group project-input-group">
+                    <label for="inbox-project-input" class="label-caps">Project Name (Optional)</label>
+                    <input
+                      id="inbox-project-input"
+                      class="text-input"
+                      type="text"
+                      placeholder="e.g. Q4 Launch, Sync Engine..."
+                    />
+                  </div>
+                </div>
+
+                <!-- Paste Box -->
+                <div class="field-group">
+                  <div class="field-label-bar">
+                    <label for="inbox-paste-box" class="label-caps">Paste Raw Text</label>
+                    <div class="sample-buttons">
+                      <span class="body-sm text-muted">Quick sample:</span>
+                      <button type="button" class="chip-mini" data-sample="AI chat">AI chat</button>
+                      <button type="button" class="chip-mini" data-sample="Email">Email</button>
+                      <button type="button" class="chip-mini" data-sample="Meeting notes">Meeting notes</button>
+                    </div>
+                  </div>
+                  <textarea
+                    id="inbox-paste-box"
+                    class="inbox-textarea"
+                    rows="7"
+                    placeholder="Paste an AI chat transcript, email thread, or meeting notes here..."
+                  ></textarea>
+                </div>
+
+                <!-- File Upload (.json, .txt, .md, .ics) -->
+                <div class="field-group">
+                  <span class="label-caps">File Upload (.json, .txt, .md, .ics)</span>
+                  <div class="upload-dropzone" id="inbox-dropzone">
+                    <input
+                      id="inbox-file-input"
+                      type="file"
+                      accept=".json,.txt,.md,.eml,.ics,text/plain,text/markdown,text/calendar,application/json"
+                      class="visually-hidden"
+                    />
+                    <div class="upload-prompt" id="inbox-upload-prompt">
+                      <span class="material-symbols-outlined upload-icon">upload_file</span>
+                      <div>
+                        <p class="title-md">Upload chat export or calendar file</p>
+                        <p class="body-sm text-muted">Drag &amp; drop or browse for .json, .txt, .md, or .ics calendar events</p>
+                      </div>
+                      <button type="button" id="inbox-browse-btn" class="pill-btn pill-btn-outlined">Choose File</button>
+                    </div>
+                    <div class="upload-selected hidden" id="inbox-file-pill">
+                      <div class="upload-file-meta">
+                        <span class="material-symbols-outlined text-primary">description</span>
+                        <div>
+                          <p class="title-md" id="inbox-file-name">notes.txt</p>
+                          <p class="body-sm text-muted" id="inbox-file-size">0 KB</p>
+                        </div>
+                      </div>
+                      <button type="button" id="inbox-clear-file-btn" class="pill-btn pill-btn-tonal">Remove</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Process CTA -->
+                <div class="composer-footer">
+                  <span class="body-sm text-muted">
+                    Deduplicated automatically by content hash or Gmail message ID.
+                  </span>
+                  <button type="button" id="inbox-process-btn" class="pill-btn pill-btn-primary pill-btn-cta">
+                    <span class="material-symbols-outlined icon-sm" id="inbox-process-icon">auto_awesome</span>
+                    <span id="inbox-process-label">Process</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Review Extracted Tasks Before Saving -->
+              <div class="card-surface inbox-results-card">
+                <div class="section-header-row">
+                  <div>
+                    <h3 class="headline-md">Review Before Saving</h3>
+                    <p class="body-sm text-muted">Edit, remove, or confirm extracted tasks</p>
+                  </div>
+                  <span class="status-pill status-pill-neutral" id="inbox-engine-badge">Ready</span>
+                </div>
+                <div id="inbox-results-container" class="inbox-results-empty">
+                  <span class="material-symbols-outlined empty-icon">fact_check</span>
+                  <p class="title-md">Waiting for Inbox input</p>
+                  <p class="body-sm text-muted">
+                    Paste text, upload a <code>.json</code>/<code>.txt</code>/<code>.md</code>/<code>.ics</code> file, or click <strong>Fetch recent emails</strong> to preview extracted tasks here.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 2: TASKS
+               ================================================================ -->
+          <section id="screen-tasks" class="screen-panel" aria-labelledby="tasks-heading">
+            <div class="filter-strip card-surface">
+              <div class="filter-chip-row" id="task-filter-group">
+                <button type="button" class="filter-chip active" data-filter="all">
+                  <span>All Tasks</span>
+                  <span class="chip-count" data-count-for="all">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="high">
+                  <span>High Priority</span>
+                  <span class="chip-count" data-count-for="high">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="AI chat">
+                  <span class="material-symbols-outlined icon-xs text-primary">smart_toy</span>
+                  <span>AI chat</span>
+                  <span class="chip-count" data-count-for="AI chat">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="Email">
+                  <span class="material-symbols-outlined icon-xs">mail</span>
+                  <span>Email</span>
+                  <span class="chip-count" data-count-for="Email">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="Meeting notes">
+                  <span class="material-symbols-outlined icon-xs">groups</span>
+                  <span>Meeting notes</span>
+                  <span class="chip-count" data-count-for="Meeting notes">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="done">
+                  <span>Done</span>
+                  <span class="chip-count" data-count-for="done">0</span>
+                </button>
+                <button type="button" class="filter-chip" data-filter="slipped">
+                  <span>Slipped</span>
+                  <span class="chip-count" data-count-for="slipped">0</span>
+                </button>
+              </div>
+
+              <div class="filter-strip-actions">
+                <button type="button" id="tasks-go-inbox-btn" class="pill-btn pill-btn-tonal">
+                  <span class="material-symbols-outlined icon-sm">all_inbox</span>
+                  <span>Import from Inbox</span>
+                </button>
+                <button type="button" id="tasks-replan-btn" class="pill-btn pill-btn-primary">
+                  <span class="material-symbols-outlined icon-sm">auto_fix_high</span>
+                  <span>Re-plan Today</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tasks-header-bar card-surface">
+              <div class="tasks-title-cluster">
+                <h2 id="tasks-heading" class="headline-md">Prioritised Tasks</h2>
+                <span class="status-pill status-pill-success" id="tasks-progress-pill">0 active</span>
+              </div>
+              <div class="sort-indicator">
+                <span class="material-symbols-outlined icon-xs text-primary">sort</span>
+                <span>Sorted by Status &amp; Priority</span>
+              </div>
+            </div>
+
+            <form id="quick-add-task-form" class="quick-add-bar card-surface">
+              <span class="material-symbols-outlined text-primary">add_task</span>
+              <input
+                id="quick-task-title"
+                type="text"
+                placeholder="+ Add task title (leave Priority/Minutes on Auto for Gemini estimate)..."
+                required
+              />
+              <input
+                id="quick-task-project"
+                type="text"
+                class="quick-project-input"
+                placeholder="Project"
+                aria-label="Project"
+              />
+              <select id="quick-task-priority" aria-label="Priority">
+                <option value="">Auto Priority</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
+              </select>
+              <select id="quick-task-source" aria-label="Source">
+                <option value="AI chat">AI chat</option>
+                <option value="Email">Email</option>
+                <option value="Meeting notes">Meeting notes</option>
+              </select>
+              <input
+                id="quick-task-deadline"
+                type="text"
+                class="quick-deadline-input"
+                value="Today, 5:00 PM"
+                aria-label="Deadline"
+              />
+              <button type="submit" class="pill-btn pill-btn-tonal-strong">Add</button>
+            </form>
+
+            <div id="tasks-list-container" class="tasks-list"></div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 3: TODAY (Dynamic Work Hours Timeline)
+               ================================================================ -->
+          <section id="screen-today" class="screen-panel hidden" aria-labelledby="today-heading">
+            <div id="today-overload-banner" class="overload-banner hidden" role="alert"></div>
+
+            <div class="card-surface today-header-card">
+              <div class="today-title-group">
+                <h2 id="today-heading" class="headline-md">Today's Schedule</h2>
+                <p class="body-md text-muted" id="today-date-subtitle">Configured workday timeline</p>
+              </div>
+
+              <div class="today-controls-group">
+                <span class="status-pill status-pill-neutral" id="today-summary-pill">
+                  0h Meetings • 0h Focus
+                </span>
+                <div class="timeline-legend">
+                  <span class="legend-item">
+                    <span class="legend-swatch legend-swatch-meeting"></span>
+                    Meetings (Grey)
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-swatch legend-swatch-focus"></span>
+                    Focus Blocks (Blue)
+                  </span>
+                </div>
+                <button type="button" id="today-sync-cal-btn" class="pill-btn pill-btn-outlined">
+                  <span class="material-symbols-outlined icon-sm">event</span>
+                  <span>Sync Calendar</span>
+                </button>
+                <button type="button" id="today-replan-btn" class="pill-btn pill-btn-primary pill-btn-cta">
+                  <span class="material-symbols-outlined icon-sm" id="today-replan-icon">auto_fix_high</span>
+                  <span id="today-replan-label">Re-plan Today</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card-surface timeline-card">
+              <div class="timeline-card-top">
+                <span class="label-caps" id="today-window-label">Synchronized Timeline</span>
+                <span class="body-sm text-muted" id="today-settings-hint">Honors work hours &amp; max focus cap from Settings</span>
+              </div>
+              <div id="today-timeline-container" class="timeline-track"></div>
+            </div>
+          </section>
+
+          <!-- ================================================================
+               SCREEN 4: MEMORY
+               ================================================================ -->
+          <section id="screen-memory" class="screen-panel hidden" aria-labelledby="memory-heading">
+            <div class="card-surface memory-header-card">
+              <div>
+                <h2 id="memory-heading" class="headline-md">Project Memory Vault</h2>
+                <p class="body-md text-muted">
+                  Running per-project summaries fed into every Extractor call. Click <strong>Copy context</strong> to paste into any AI chat.
+                </p>
+              </div>
+              <button type="button" id="memory-copy-all-btn" class="pill-btn pill-btn-outlined">
+                <span class="material-symbols-outlined icon-sm">content_copy</span>
+                <span>Copy All Summaries</span>
+              </button>
+            </div>
+
+            <div id="memory-grid-container" class="memory-grid"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       PHASE 2: PROFILE & SETTINGS DRAWER (Opened from top-right profile icon)
+       ======================================================================== -->
+  <div id="settings-backdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+  <aside id="settings-drawer" class="settings-drawer hidden" aria-label="Profile and Settings">
+    <div class="settings-drawer-header">
+      <div>
+        <h2 class="headline-md">Profile &amp; Settings</h2>
+        <p class="body-sm text-muted">Saved per user • Planner reads your work hours &amp; focus settings</p>
+      </div>
+      <button id="settings-close-btn" class="icon-close-btn" type="button" aria-label="Close settings">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <form id="settings-form" class="settings-body">
+      <!-- Profile Section -->
+      <div class="settings-section">
+        <span class="label-caps">Profile</span>
+        <div class="settings-grid-2">
+          <div class="field-group">
+            <label for="set-display-name" class="body-sm">Display Name</label>
+            <input id="set-display-name" class="text-input" type="text" required />
+          </div>
+          <div class="field-group">
+            <label for="set-email" class="body-sm">Email <span id="set-email-lock" class="text-muted"></span></label>
+            <input id="set-email" class="text-input" type="email" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="set-photo-url" class="body-sm">Photo URL</label>
+          <input id="set-photo-url" class="text-input" type="url" placeholder="https://..." />
+        </div>
+      </div>
+
+      <!-- Work Hours & Planner Settings -->
+      <div class="settings-section">
+        <span class="label-caps">Workday &amp; Focus Planner</span>
+        <div class="settings-grid-2">
+          <div class="field-group">
+            <label for="set-timezone" class="body-sm">Timezone</label>
+            <input id="set-timezone" class="text-input" list="tz-presets" value="Asia/Kolkata" />
+            <datalist id="tz-presets">
+              <option value="Asia/Kolkata"></option>
+              <option value="UTC"></option>
+              <option value="America/New_York"></option>
+              <option value="America/Los_Angeles"></option>
+              <option value="Europe/London"></option>
+              <option value="Asia/Singapore"></option>
+            </datalist>
+          </div>
+          <div class="field-group">
+            <label for="set-default-priority" class="body-sm">Default Task Priority</label>
+            <select id="set-default-priority" class="text-input">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-grid-2">
+          <div class="field-group">
+            <label for="set-work-start" class="body-sm">Work Hours Start</label>
+            <input id="set-work-start" class="text-input" type="time" value="09:00" />
+          </div>
+          <div class="field-group">
+            <label for="set-work-end" class="body-sm">Work Hours End</label>
+            <input id="set-work-end" class="text-input" type="time" value="18:00" />
+          </div>
+        </div>
+
+        <div class="settings-grid-3">
+          <div class="field-group">
+            <label for="set-focus-len" class="body-sm">Focus Block (min)</label>
+            <input id="set-focus-len" class="text-input" type="number" min="15" max="180" step="5" value="60" />
+          </div>
+          <div class="field-group">
+            <label for="set-break-len" class="body-sm">Break Length (min)</label>
+            <input id="set-break-len" class="text-input" type="number" min="0" max="60" step="5" value="15" />
+          </div>
+          <div class="field-group">
+            <label for="set-max-focus" class="body-sm">Max Focus (hrs/day)</label>
+            <input id="set-max-focus" class="text-input" type="number" min="1" max="12" step="0.5" value="5" />
+          </div>
+        </div>
+
+        <div class="settings-toggles-row">
+          <label class="toggle-row">
+            <input id="set-overload-alert" type="checkbox" checked />
+            <span>Overload alert when open tasks exceed daily focus cap</span>
+          </label>
+          <div class="theme-switch-row">
+            <span class="body-sm">Theme:</span>
+            <select id="set-theme" class="text-input compact-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected Sources (Phase 2 & 5) -->
+      <div class="settings-section">
+        <span class="label-caps">Connected Sources (Minimal OAuth Scopes)</span>
+        <div class="sources-list">
+          <div class="source-row">
+            <div>
+              <p class="title-md">Google Calendar (read-only)</p>
+              <p class="body-sm text-muted" id="src-status-calendar">Not connected</p>
+            </div>
+            <label class="switch">
+              <input id="toggle-google-calendar" type="checkbox" />
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="source-row">
+            <div>
+              <p class="title-md">Gmail (read-only)</p>
+              <p class="body-sm text-muted" id="src-status-gmail">Not connected</p>
+            </div>
+            <label class="switch">
+              <input id="toggle-gmail" type="checkbox" />
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="source-row">
+            <div>
+              <p class="title-md">Google Tasks (optional push)</p>
+              <p class="body-sm text-muted" id="src-status-tasks">Not connected</p>
+            </div>
+            <label class="switch">
+              <input id="toggle-google-tasks" type="checkbox" />
+              <span>Enable</span>
+            </label>
+          </div>
+
+          <div class="source-row">
+            <div>
+              <p class="title-md">Import from AI chats (paste/upload)</p>
+              <p class="body-sm text-muted" id="src-status-ai">Ready (Paste / Upload)</p>
+            </div>
+            <label class="switch">
+              <input id="toggle-ai-chats" type="checkbox" checked />
+              <span>Enable</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-footer-actions">
+        <button type="submit" id="settings-save-btn" class="pill-btn pill-btn-primary pill-btn-cta">
+          Save Settings &amp; Re-plan
+        </button>
+        <button type="button" id="btn-logout" class="pill-btn pill-btn-tonal">
+          <span class="material-symbols-outlined icon-sm">logout</span>
+          <span>Log out</span>
+        </button>
+      </div>
+
+      <!-- Danger Zone: Delete my WorkPilot data with confirm step -->
+      <div class="danger-zone">
+        <span class="label-caps text-risk-label">Danger Zone</span>
+        <div id="delete-step-1">
+          <button type="button" id="btn-delete-init" class="pill-btn pill-btn-danger">
+            <span class="material-symbols-outlined icon-sm">delete_forever</span>
+            <span>Delete my WorkPilot data</span>
+          </button>
+        </div>
+        <div id="delete-step-2" class="delete-confirm-box hidden">
+          <p class="body-sm">This permanently deletes all your saved tasks, plans, memory, and settings. Are you sure?</p>
+          <div class="task-btn-group">
+            <button type="button" id="btn-delete-confirm" class="pill-btn pill-btn-danger-solid">Confirm Permanent Delete</button>
+            <button type="button" id="btn-delete-cancel" class="pill-btn pill-btn-tonal">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Interactive User Onboarding Modal -->
+  <div id="onboarding-backdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+  <div id="onboarding-modal" class="onboarding-modal card-surface hidden" role="dialog" aria-modal="true" aria-labelledby="onb-title">
+    <div class="onb-header">
+      <div>
+        <span id="onb-kicker" class="label-caps text-primary">Step 1 of 4</span>
+        <h2 id="onb-title" class="headline-md" style="margin-top: 4px;">Welcome to WorkPilot</h2>
+      </div>
+      <button id="onb-close-btn" class="icon-close-btn" type="button" aria-label="Close guide">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <p id="onb-body" class="body-md text-muted"></p>
+    <div id="onb-highlights" class="onb-highlights"></div>
+
+    <div class="onb-footer">
+      <div id="onb-dots" class="onb-dots" aria-hidden="true"></div>
+      <div class="task-btn-group">
+        <button id="onb-prev-btn" class="pill-btn pill-btn-tonal hidden" type="button">Back</button>
+        <button id="onb-next-btn" class="pill-btn pill-btn-primary" type="button">Next</button>
+        <button id="onb-try-sample-btn" class="pill-btn pill-btn-outlined hidden" type="button">Try Sample in Inbox</button>
+        <button id="onb-finish-btn" class="pill-btn pill-btn-primary hidden" type="button">Get Started</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <!-- Plain Vanilla JS Modules (No Build Step) -->
+  <script src="/static/api.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/settings.js"></script>
+  <script src="/static/onboarding.js"></script>
+  <script src="/static/inbox.js"></script>
+  <script src="/static/tasks.js"></script>
+  <script src="/static/today.js"></script>
+  <script src="/static/memory.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

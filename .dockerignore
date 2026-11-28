@@ -1,0 +1,18 @@
+# ==============================================================================
+# File: .dockerignore
+# Project: WorkPilot (AI Work Planner)
+# Purpose:
+#     Prevents local secrets (.env), runtime logs, per-user local JSON files,
+#     and temporary artifacts from being copied into the Cloud Run build context.
+# ==============================================================================
+
+.env
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+logs/
+data/users/
+today.ics
+stitch_workpilot_ai_command_center.zip

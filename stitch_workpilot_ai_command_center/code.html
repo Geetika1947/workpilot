@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"error":"#ba1a1a","outline":"#727785","surface-variant":"#dfe3e8","outline-variant":"#c1c6d6","surface-tint":"#005bc0","on-tertiary":"#ffffff","secondary-fixed-dim":"#7adb87","on-tertiary-container":"#ffffff","on-primary":"#ffffff","on-surface-variant":"#414754","tertiary-container":"#dc392c","secondary-fixed":"#96f8a1","on-error":"#ffffff","surface-container-low":"#f1f4fa","primary-container":"#1a73e8","surface":"#f7f9ff","surface-container":"#ebeef4","error-container":"#ffdad6","on-primary-fixed":"#001a41","surface-container-lowest":"#ffffff","primary-fixed":"#d8e2ff","on-primary-container":"#ffffff","primary-fixed-dim":"#adc7ff","surface-container-high":"#e5e8ee","on-secondary-container":"#00722d","inverse-on-surface":"#eef1f7","tertiary-fixed-dim":"#ffb4a9","on-secondary-fixed":"#002108","surface-bright":"#f7f9ff","tertiary":"#b81d17","on-tertiary-fixed":"#410001","primary":"#005bbf","inverse-primary":"#adc7ff","on-surface":"#181c20","inverse-surface":"#2d3135","surface-dim":"#d7dae0","on-error-container":"#93000a","secondary":"#006e2b","tertiary-fixed":"#ffdad5","on-secondary":"#ffffff","background":"#f7f9ff","on-background":"#181c20","surface-container-highest":"#dfe3e8","on-tertiary-fixed-variant":"#930004","secondary-container":"#93f59e","on-secondary-fixed-variant":"#00531f","on-primary-fixed-variant":"#004493"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"margin-mobile":"1rem","gutter-sm":"1rem","margin":"2rem","space-xl":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.5rem","space-md":"1rem"},fontFamily:{"title-lg":["Inter"],"label-lg":["Inter"],"display-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"title-md":["Inter"],"label-md":["Inter"],"label-caps":["Inter"],"body-sm":["Inter"],"headline-md":["Plus Jakarta Sans"],"body-md":["Inter"],"headline-xl-mobile":["Plus Jakarta Sans"]},fontSize:{"title-lg":["16px",{"lineHeight":"24px","letterSpacing":"-0.005em","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"500"}],"display-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-xl":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"display-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"600"}],"label-md":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"label-caps":["11px",{"lineHeight":"14px","letterSpacing":"0.06em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50"><div class="h-16 w-full px-gutter flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm shrink-0"><img alt="WorkPilot Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCuIiht_ucHgmsYZDMttYOb8LXMSUtD3aM2zAKKgvENHfZCqrWPEe1Mpgj64owrQr8SfSvTFbMMKAM9GFbIDr68mXDF95b4o_yaJamkMhRJt02_ZSjd_QdNpGECvgwXK73_clXrRDgJ5Gfdjh0L9ExgY40BmowcYbYJI77AGKoavK3f8vrF3eOrT4_RvcNVd0GLugBhL61mR7Bh_dx4d9n6VKQlCaWrdmeqLaPrt2wKbg"/><span class="font-headline-md text-headline-md text-on-surface tracking-tight ml-space-xs">WorkPilot</span><span class="px-space-sm py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">AI Command Center</span></div><div class="flex-1 max-w-xl mx-space-md hidden md:block"><div class="flex items-center w-full h-10 px-space-md rounded-full bg-surface-container-low hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-outline text-lg mr-space-sm">search</span><input class="bg-transparent w-full font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" placeholder="Cmd + K to ask WorkPilot..." type="text"/><span class="px-space-xs py-0.5 rounded bg-surface-container font-label-md text-label-md text-on-surface-variant shrink-0">⌘K</span></div></div><div class="flex items-center gap-space-sm shrink-0"><button class="hidden xl:flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-lg">sync</span><span class="font-label-lg text-label-lg">Sync inbox</span><span class="font-label-md text-label-md text-secondary ml-space-xs">2m ago</span></button><button class="hidden lg:flex items-center gap-space-xs px-space-md py-1.5 rounded-full bg-primary-fixed/50 hover:bg-primary-fixed text-on-primary-fixed transition-colors"><span class="material-symbols-outlined text-lg text-primary">psychology</span><span class="font-label-lg text-label-lg font-medium">Work Memory: 4 focus priorities, 2 commitments active</span></button><button class="p-space-xs rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-xl">notifications</span></button><button class="p-space-xs rounded-full hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-xl">settings</span></button><div class="ml-space-xs flex items-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwpFN-FNBuzUrpJqOkBsX8KmXPe2BRpt6IykUdwTinQ_1Ca3qwybTaPsiVBZN0VB3LLdXhlIJG4rYxUtVTGnUJ6i2xIp0mm5SDLUje-tpGKEri1RsG-Dr-7Z-VqO5DbKlbs2dlqJQX3Vq5jjsuSS49jZFgEjOe-MMv7owbaDtJ4MSb28kpYJq5oGzCA_8RnLZpLPVi_FjZJA6-h3RRzxCkEhBfafJIQsyjPggvZk2F"/></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-lg"><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-medium rounded-lg"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-2.5 transition-colors bg-primary-container text-on-primary-container font-medium rounded-lg" data-path="overview" href="#"><span class="material-symbols-outlined text-xl">space_dashboard</span><span class="font-label-lg text-label-lg">Overview</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="focus-priorities" href="#"><span class="material-symbols-outlined text-xl">task_alt</span><span class="font-label-lg text-label-lg">Focus Priorities</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="commitments-tracker" href="#"><span class="material-symbols-outlined text-xl">handshake</span><span class="font-label-lg text-label-lg">Commitments</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="inbox-sync-intelligence" href="#"><span class="material-symbols-outlined text-xl">all_inbox</span><span class="font-label-lg text-label-lg">Inbox Intelligence</span></a><a class="flex items-center gap-space-sm px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="work-memory-vault" href="#"><span class="material-symbols-outlined text-xl">memory</span><span class="font-label-lg text-label-lg">Memory Vault</span></a></nav></div><div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-xs"><div class="flex items-center justify-between text-on-surface"><span class="font-label-caps text-label-caps uppercase text-outline">Sync Status</span><span class="inline-block w-2 h-2 rounded-full bg-secondary"></span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Gmail &amp; Slack synchronized with AI Core.</p></div></aside><div class="pl-64"><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="p-space-lg max-w-[1720px] mx-auto w-full flex flex-col gap-space-lg">
+<!-- Top Section: AI Work Memory Widget & Dynamic Control Strip -->
+<div class="flex flex-col gap-space-md">
+<!-- AI Work Memory Summary Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-md text-headline-md tracking-tight text-on-surface">AI Work Memory Synthesis</span>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+                  Synced with Gmail &amp; Slack
+                </span>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+                  Oct 24, 2024
+                </span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-4xl">
+                Synthesized <span class="font-semibold text-on-surface">14 unread threads</span> &amp; <span class="font-semibold text-on-surface">3 Slack DMs</span>. 
+                <span class="text-tertiary font-medium">2 commitments at risk today</span>; 
+                <span class="text-primary font-medium">3h 45m focus time preserved</span> with deep work buffers locked.
+              </p>
+</div>
+</div>
+<!-- Quick Metrics Cluster -->
+<div class="flex items-center gap-space-sm shrink-0 flex-wrap">
+<div class="flex flex-col px-space-md py-2 rounded-lg bg-surface-container-low min-w-[130px]">
+<span class="font-label-caps text-label-caps uppercase text-outline">Cognitive Load</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-title-lg text-title-lg text-on-surface">72%</span>
+<span class="font-label-md text-label-md text-secondary font-medium">Optimal</span>
+</div>
+</div>
+<div class="flex flex-col px-space-md py-2 rounded-lg bg-surface-container-low min-w-[130px]">
+<span class="font-label-caps text-label-caps uppercase text-outline">Focus Preserved</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-title-lg text-title-lg text-primary">3h 45m</span>
+<span class="material-symbols-outlined text-sm text-primary">shield</span>
+</div>
+</div>
+<div class="flex flex-col px-space-md py-2 rounded-lg bg-tertiary-fixed/30 min-w-[130px]">
+<span class="font-label-caps text-label-caps uppercase text-on-tertiary-fixed-variant">Risk Exposure</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="font-title-lg text-title-lg text-tertiary">2 Tasks</span>
+<span class="material-symbols-outlined text-sm text-tertiary">warning</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Strip & Interactive Filter Chips -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm bg-surface-container-lowest p-space-sm px-space-md rounded-xl shadow-sm">
+<!-- Filter Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto py-1" id="filter-chip-group">
+<button class="filter-chip active flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg transition-all bg-primary-fixed text-on-primary-fixed font-medium shadow-sm" data-filter="all">
+<span>All Tasks</span>
+<span class="w-5 h-5 rounded-full bg-primary/20 text-on-primary-fixed flex items-center justify-center font-label-md text-label-md">6</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container" data-filter="high">
+<span>High Priority</span>
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-md text-label-md">3</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container" data-filter="ai">
+<span class="material-symbols-outlined text-sm text-primary">auto_awesome</span>
+<span>AI Inferred</span>
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-md text-label-md">2</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label-lg text-label-lg transition-all bg-surface-container-low text-on-surface-variant hover:bg-surface-container" data-filter="email">
+<span class="material-symbols-outlined text-sm text-outline">mail</span>
+<span>Email Sourced</span>
+<span class="w-5 h-5 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-md text-label-md">4</span>
+</button>
+</div>
+<!-- Utility Buttons -->
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-auto">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-lg text-label-lg transition-colors" id="sync-inbox-btn">
+<span class="material-symbols-outlined text-sm text-secondary animate-spin" id="sync-icon">refresh</span>
+<span>Synced 2m ago</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-medium hover:bg-primary transition-all shadow-sm" id="optimize-schedule-btn">
+<span class="material-symbols-outlined text-base">auto_fix_high</span>
+<span>Auto-Optimize Schedule</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Two-Panel Layout (Left: 58%, Right: 42%) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- LEFT PANEL: Prioritised Tasks & Commitments (7 cols) -->
+<section class="xl:col-span-7 flex flex-col gap-space-md">
+<!-- Panel Sub-header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Today's Prioritised Tasks</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-secondary/10 text-secondary font-label-md text-label-md font-medium">
+              4 of 6 on track
+            </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm text-primary">sort</span>
+<span>Urgency &amp; AI Impact</span>
+</div>
+</div>
+</div>
+<!-- Inline Prompt / Add Task Field -->
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl p-2 shadow-sm">
+<span class="material-symbols-outlined text-primary text-xl ml-2 mr-2">add_task</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="new-task-input" placeholder="+ Add task, or prompt AI: 'Draft follow-up for Sarah after 11am deck review'..." type="text"/>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-md text-label-md transition-all shrink-0">
+            Submit
+          </button>
+</div>
+<!-- Task List Cards -->
+<div class="flex flex-col gap-space-sm" id="tasks-container">
+<!-- Task 1: High Priority / Email Sourced / Slipped Action -->
+<article class="task-card group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all hover:shadow-md flex flex-col gap-3" data-category="high email">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="mt-0.5 w-5 h-5 rounded-md bg-surface-container-low hover:bg-primary flex items-center justify-center text-transparent hover:text-on-primary transition-colors shrink-0 task-checkbox">
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                    Finalize Q3 Product Strategy Deck for VP Review
+                  </h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-medium">
+                      High Priority
+                    </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-error">alarm</span>
+                      Today, 11:30 AM <span class="text-error font-medium">(In 45 mins)</span>
+</span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-primary">mail</span>
+                      Sarah Jenkins (VP Prod)
+                    </span>
+</div>
+</div>
+</div>
+<!-- Top Quick Action Indicator -->
+<span class="font-label-caps text-label-caps uppercase text-primary bg-primary/10 px-2 py-1 rounded">Focus Linked</span>
+</div>
+<!-- AI Context Callout -->
+<div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm text-primary shrink-0">auto_awesome</span>
+<span><strong>AI note:</strong> Sarah requested slides 12-16 update covering enterprise customer churn &amp; unit economics.</span>
+</div>
+<!-- Task Card Bottom Action Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<button class="slipped-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-tertiary-fixed hover:text-on-tertiary-fixed text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">update</span>
+<span>Mark as slipped</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">snooze</span>
+<span>Snooze</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-outline">Slot: 9:30 - 11:30 AM</span>
+<button class="p-1 rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-base">more_horiz</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Task 2: High Priority / AI Inferred -->
+<article class="task-card group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all hover:shadow-md flex flex-col gap-3" data-category="high ai">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="mt-0.5 w-5 h-5 rounded-md bg-surface-container-low hover:bg-primary flex items-center justify-center text-transparent hover:text-on-primary transition-colors shrink-0 task-checkbox">
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                    Code review PR #482: Real-time websocket sync engine
+                  </h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md font-medium">
+                      High Priority
+                    </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-outline">schedule</span>
+                      Today, 2:00 PM
+                    </span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-fixed font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-primary">smart_toy</span>
+                      Extracted from Engineering Standup
+                    </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card Bottom Action Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<button class="slipped-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-tertiary-fixed hover:text-on-tertiary-fixed text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">update</span>
+<span>Mark as slipped</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">snooze</span>
+<span>Snooze</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-outline">Assigned: Dev Engine</span>
+<button class="p-1 rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-base">more_horiz</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Task 3: Medium Priority / Email Sourced -->
+<article class="task-card group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all hover:shadow-md flex flex-col gap-3" data-category="email">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="mt-0.5 w-5 h-5 rounded-md bg-surface-container-low hover:bg-primary flex items-center justify-center text-transparent hover:text-on-primary transition-colors shrink-0 task-checkbox">
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                    Approve enterprise pricing tier revisions
+                  </h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed font-label-md text-label-md font-medium">
+                      Medium Priority
+                    </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-outline">schedule</span>
+                      Today, 4:00 PM
+                    </span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-outline">mail</span>
+                      Finance Operations
+                    </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card Bottom Action Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<button class="slipped-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-tertiary-fixed hover:text-on-tertiary-fixed text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">update</span>
+<span>Mark as slipped</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">snooze</span>
+<span>Snooze</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-base">more_horiz</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Task 4: Medium Priority / AI Generated -->
+<article class="task-card group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all hover:shadow-md flex flex-col gap-3" data-category="ai">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="mt-0.5 w-5 h-5 rounded-md bg-surface-container-low hover:bg-primary flex items-center justify-center text-transparent hover:text-on-primary transition-colors shrink-0 task-checkbox">
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                    Send sprint summary to core stakeholders
+                  </h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed font-label-md text-label-md font-medium">
+                      Medium Priority
+                    </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-outline">schedule</span>
+                      Today, 5:30 PM
+                    </span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-primary">auto_awesome</span>
+                      Generated from Jira backlog
+                    </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card Bottom Action Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<button class="slipped-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-tertiary-fixed hover:text-on-tertiary-fixed text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">update</span>
+<span>Mark as slipped</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">snooze</span>
+<span>Snooze</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-base">more_horiz</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Task 5: Low Priority / Email Sourced -->
+<article class="task-card group relative bg-surface-container-lowest rounded-xl p-space-md shadow-sm transition-all hover:shadow-md flex flex-col gap-3" data-category="email">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="mt-0.5 w-5 h-5 rounded-md bg-surface-container-low hover:bg-primary flex items-center justify-center text-transparent hover:text-on-primary transition-colors shrink-0 task-checkbox">
+<span class="material-symbols-outlined text-sm">check</span>
+</button>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-lg text-title-lg text-on-surface font-semibold group-hover:text-primary transition-colors">
+                    Sync on UX feedback for navigation redesign
+                  </h3>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium">
+                      Low Priority
+                    </span>
+<span class="flex items-center gap-1 text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-outline">event</span>
+                      Tomorrow, 10:00 AM
+                    </span>
+<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs text-outline">mail</span>
+                      Design Team
+                    </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card Bottom Action Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<button class="slipped-btn flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high hover:bg-tertiary-fixed hover:text-on-tertiary-fixed text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">update</span>
+<span>Mark as slipped</span>
+</button>
+<button class="flex items-center gap-1 px-2.5 py-1.5 rounded-full hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-sm">snooze</span>
+<span>Snooze</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1 rounded-full hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-base">more_horiz</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Task 6: Slipped Demonstration State -->
+<article class="task-card group relative bg-surface-container-lowest/80 rounded-xl p-space-md shadow-sm transition-all hover:shadow-md flex flex-col gap-3 opacity-90" data-category="high">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<button class="mt-0.5 w-5 h-5 rounded-md bg-surface-container-high flex items-center justify-center text-outline cursor-not-allowed shrink-0">
+<span class="material-symbols-outlined text-sm">history</span>
+</button>
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<h3 class="font-title-lg text-title-lg text-on-surface-variant line-through font-medium">
+                      Update API security documentation
+                    </h3>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-md text-label-md font-medium">
+                      Slipped to tomorrow by user
+                    </span>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md">
+                      Low Priority
+                    </span>
+<span class="flex items-center gap-1 text-error font-label-md text-label-md">
+<span class="material-symbols-outlined text-xs">warning</span>
+                      Overdue by 18 hours
+                    </span>
+</div>
+</div>
+</div>
+<button class="px-3 py-1 rounded-full bg-primary-fixed hover:bg-primary-fixed-dim text-on-primary-fixed font-label-md text-label-md transition-colors">
+                Auto-Reschedule
+              </button>
+</div>
+<!-- Reschedule notice -->
+<div class="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm text-primary">calendar_clock</span>
+                Suggested slot: Friday, Oct 25 at 9:00 AM (45m free window)
+              </span>
+<span class="font-label-md text-label-md text-primary font-medium cursor-pointer hover:underline">Accept</span>
+</div>
+</article>
+</div>
+</section>
+<!-- RIGHT PANEL: Daily Schedule & Focus Timeline (5 cols) -->
+<section class="xl:col-span-5 flex flex-col gap-space-md">
+<!-- Panel Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-lowest p-space-md rounded-xl shadow-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Day Timeline</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Thursday, Oct 24, 2024</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md font-medium">
+              4h Meetings • 3.5h Focus • 1h Buffer
+            </span>
+</div>
+</div>
+<!-- Schedule Container -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-4 relative">
+<div class="flex items-center justify-between pb-2">
+<span class="font-label-caps text-label-caps uppercase text-outline">Synchronized Schedule</span>
+<label class="flex items-center gap-2 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant">Auto-fill Free Slots</span>
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0" type="checkbox"/>
+</label>
+</div>
+<!-- Vertical Timeline 9:00 AM - 6:00 PM -->
+<div class="relative flex flex-col gap-3 pt-2">
+<!-- Red/Blue Pulsing Current Time Indicator: 10:45 AM -->
+<!-- Positioned visually inside the 9:30-11:30 block -->
+<div class="absolute left-0 right-0 top-[148px] z-20 flex items-center pointer-events-none">
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-md -ml-2">
+<span class="w-2 h-2 rounded-full bg-on-primary animate-ping"></span>
+<span>10:45 AM Now</span>
+</div>
+<div class="flex-1 h-0.5 bg-primary/60"></div>
+</div>
+<!-- Block 1: 9:00 AM - 9:30 AM (Meeting) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">9:00 AM</div>
+<div class="flex-1 p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Morning Standup &amp; Triage</span>
+<span class="flex items-center gap-1 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-xs text-secondary">videocam</span>
+                    Google Meet
+                  </span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-body-sm text-body-sm">9:00 - 9:30 AM (30m)</span>
+<div class="flex items-center -space-x-1.5">
+<div class="w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center font-label-caps text-[9px] text-on-primary-fixed">SJ</div>
+<div class="w-5 h-5 rounded-full bg-secondary-fixed flex items-center justify-center font-label-caps text-[9px] text-on-secondary-fixed">MR</div>
+<div class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center font-label-caps text-[9px] text-on-surface-variant">+4</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Block 2: 9:30 AM - 11:30 AM (Auto-scheduled Focus Block) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">9:30 AM</div>
+<div class="relative flex-1 p-space-md rounded-xl bg-primary-fixed/30 hover:bg-primary-fixed/40 transition-colors flex flex-col gap-2">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-xl"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-primary font-medium">
+<span class="material-symbols-outlined text-base">bolt</span>
+<span class="font-title-md text-title-md">Focus Block: Q3 Strategy Deck</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">notifications_off</span>
+                    DND Active
+                  </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Auto-scheduled by WorkPilot to fulfill VP Review priority before 11:30 AM deadline.
+                </p>
+<div class="flex items-center justify-between pt-1">
+<span class="font-label-md text-label-md text-primary font-medium">9:30 - 11:30 AM (2h 00m)</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">Task #1 Linked</span>
+</div>
+</div>
+</div>
+<!-- Block 3: 11:30 AM - 12:30 PM (Meeting) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">11:30 AM</div>
+<div class="flex-1 p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Product Sync w/ Lead Architect</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Room 4A / Meet</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-body-sm text-body-sm">11:30 AM - 12:30 PM (1h 00m)</span>
+<span class="material-symbols-outlined text-base text-outline">group</span>
+</div>
+</div>
+</div>
+<!-- Block 4: 12:30 PM - 1:30 PM (Buffer / Lunch) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">12:30 PM</div>
+<div class="flex-1 p-3 rounded-xl bg-surface-container-lowest/60 hover:bg-surface-container-lowest transition-colors flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-base text-secondary">restaurant</span>
+<span class="font-body-md text-body-md font-medium">Lunch &amp; Cognitive Rest Buffer</span>
+</div>
+<span class="font-label-md text-label-md text-outline">1h Protected</span>
+</div>
+</div>
+<!-- Block 5: 1:30 PM - 3:00 PM (Focus Block) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">1:30 PM</div>
+<div class="relative flex-1 p-space-md rounded-xl bg-primary-fixed/30 hover:bg-primary-fixed/40 transition-colors flex flex-col gap-2">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-xl"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-primary font-medium">
+<span class="material-symbols-outlined text-base">bolt</span>
+<span class="font-title-md text-title-md">Focus Block: Core Review &amp; PR Merges</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md font-medium">
+                    Auto-scheduled
+                  </span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-medium">1:30 - 3:00 PM (1h 30m)</span>
+<span class="font-label-caps text-label-caps uppercase text-outline">Task #2 Linked</span>
+</div>
+</div>
+</div>
+<!-- Block 6: 3:00 PM - 4:00 PM (Meeting) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">3:00 PM</div>
+<div class="flex-1 p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Weekly All-Hands &amp; Q&amp;A</span>
+<span class="font-label-md text-label-md text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">live_tv</span> Company Stream
+                  </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">3:00 - 4:00 PM (60m)</span>
+</div>
+</div>
+<!-- Block 7: 4:00 PM - 5:30 PM (Focus Block) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">4:00 PM</div>
+<div class="relative flex-1 p-space-md rounded-xl bg-primary-fixed/30 hover:bg-primary-fixed/40 transition-colors flex flex-col gap-2">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary rounded-l-xl"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-primary font-medium">
+<span class="material-symbols-outlined text-base">bolt</span>
+<span class="font-title-md text-title-md">Focus Block: Enterprise Revisions &amp; Wrap-up</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md font-medium">
+                    Auto-scheduled
+                  </span>
+</div>
+<span class="font-label-md text-label-md text-primary font-medium">4:00 - 5:30 PM (1h 30m)</span>
+</div>
+</div>
+<!-- Block 8: 5:30 PM - 6:00 PM (AI Wrap-up) -->
+<div class="flex items-start gap-space-md">
+<div class="w-16 pt-2 shrink-0 font-label-md text-label-md text-outline">5:30 PM</div>
+<div class="flex-1 p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-base text-primary">psychology</span>
+<span class="font-title-md text-title-md">Daily Wrap-up &amp; AI Memory Sync</span>
+</div>
+<span class="font-label-md text-label-md text-outline">5:30 - 6:00 PM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  (function initDashboard() {
+    // Quick interactive filter functionality
+    const filterButtons = document.querySelectorAll('.filter-chip');
+    const taskCards = document.querySelectorAll('.task-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-primary-fixed', 'text-on-primary-fixed', 'font-medium', 'shadow-sm');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.classList.add('bg-primary-fixed', 'text-on-primary-fixed', 'font-medium', 'shadow-sm');
+
+        const filter = btn.getAttribute('data-filter');
+        taskCards.forEach(card => {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else {
+            const categories = card.getAttribute('data-category') || '';
+            if (categories.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          }
+        });
+      });
+    });
+
+    // Task completion checkmark toggle
+    const checkButtons = document.querySelectorAll('.task-checkbox');
+    checkButtons.forEach(chk => {
+      chk.addEventListener('click', (e) => {
+        e.stopPropagation();
+        chk.classList.toggle('bg-primary');
+        chk.classList.toggle('text-transparent');
+        chk.classList.toggle('text-on-primary');
+        const cardTitle = chk.closest('.task-card').querySelector('h3');
+        if (cardTitle) {
+          cardTitle.classList.toggle('line-through');
+          cardTitle.classList.toggle('opacity-50');
+        }
+      });
+    });
+
+    // Mark as slipped interaction
+    const slipButtons = document.querySelectorAll('.slipped-btn');
+    slipButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.task-card');
+        if (card) {
+          const title = card.querySelector('h3');
+          if (title) {
+            title.classList.add('line-through', 'text-outline');
+          }
+          btn.innerHTML = '<span class="material-symbols-outlined text-sm text-tertiary">check_circle</span><span class="text-tertiary font-medium">Slipped to tomorrow</span>';
+          btn.classList.add('bg-tertiary-fixed/40');
+        }
+      });
+    });
+
+    // Sync button spin state
+    const syncBtn = document.getElementById('sync-inbox-btn');
+    const syncIcon = document.getElementById('sync-icon');
+    if (syncBtn && syncIcon) {
+      syncBtn.addEventListener('click', () => {
+        syncIcon.classList.add('animate-spin');
+        syncBtn.querySelector('span:last-child').textContent = 'Syncing...';
+        setTimeout(() => {
+          syncBtn.querySelector('span:last-child').textContent = 'Just now';
+          syncIcon.classList.remove('animate-spin');
+        }, 1200);
+      });
+    }
+
+    // Auto-optimize schedule button feedback
+    const optBtn = document.getElementById('optimize-schedule-btn');
+    if (optBtn) {
+      optBtn.addEventListener('click', () => {
+        const origText = optBtn.innerHTML;
+        optBtn.innerHTML = '<span class="material-symbols-outlined text-base animate-pulse">check</span><span>Schedule Optimized!</span>';
+        setTimeout(() => {
+          optBtn.innerHTML = origText;
+        }, 2000);
+      });
+    }
+  })();
+</script></main></div></body></html>

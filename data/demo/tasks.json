@@ -1,0 +1,72 @@
+[
+  {
+    "id": "task-001",
+    "title": "Finalize Q4 Product Strategy Deck (slides 12-16 unit economics) for VP Review",
+    "deadline": "Today, 11:30 AM",
+    "priority": "high",
+    "source": "Email",
+    "project": "Q4 Strategy Deck",
+    "status": "todo",
+    "estimated_minutes": 120
+  },
+  {
+    "id": "task-002",
+    "title": "Code review PR #482: Real-time WebSocket delta sync engine",
+    "deadline": "Today, 2:45 PM",
+    "priority": "high",
+    "source": "Meeting notes",
+    "project": "Realtime Sync Engine",
+    "status": "todo",
+    "estimated_minutes": 75
+  },
+  {
+    "id": "task-003",
+    "title": "Approve enterprise usage tier & annual commit revisions with Finance",
+    "deadline": "Today, 4:45 PM",
+    "priority": "medium",
+    "source": "Email",
+    "project": "Enterprise Pricing Revamp",
+    "status": "todo",
+    "estimated_minutes": 45
+  },
+  {
+    "id": "task-004",
+    "title": "Draft stakeholder rollout brief from Gemini architecture session",
+    "deadline": "Today, 5:30 PM",
+    "priority": "medium",
+    "source": "AI chat",
+    "project": "Realtime Sync Engine",
+    "status": "todo",
+    "estimated_minutes": 45
+  },
+  {
+    "id": "task-005",
+    "title": "Verify keyboard focus rings & token contrast on left nav redesign",
+    "deadline": "Tomorrow, 10:30 AM",
+    "priority": "low",
+    "source": "AI chat",
+    "project": "WorkPilot Design System",
+    "status": "todo",
+    "estimated_minutes": 30
+  },
+  {
+    "id": "task-006",
+    "title": "Publish post-standup API rate-limit & retry checklist",
+    "deadline": "Today, 9:45 AM",
+    "priority": "medium",
+    "source": "Meeting notes",
+    "project": "Realtime Sync Engine",
+    "status": "done",
+    "estimated_minutes": 30
+  },
+  {
+    "id": "task-007",
+    "title": "Update OAuth service-account rotation runbook for SOC2 audit",
+    "deadline": "Yesterday, 5:00 PM",
+    "priority": "high",
+    "source": "Email",
+    "project": "Enterprise Pricing Revamp",
+    "status": "slipped",
+    "estimated_minutes": 45
+  }
+]

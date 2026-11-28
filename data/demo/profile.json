@@ -1,0 +1,8 @@
+{
+  "uid": "demo",
+  "display_name": "Demo Operator",
+  "email": "demo@workpilot.local",
+  "photo_url": "",
+  "auth_provider": "demo",
+  "email_readonly": true
+}

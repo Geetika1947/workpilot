@@ -1,0 +1,58 @@
+[
+  {
+    "id": "mem-q4-strategy",
+    "project": "Q4 Strategy Deck",
+    "status": "VP Review Today",
+    "updated_at": "Synced 12m ago",
+    "summary": "Executive narrative aligning Q4 enterprise retention targets, AI copilot adoption metrics, and cloud margin improvements ahead of Sarah Jenkins's 11:30 AM review.",
+    "key_decisions": [
+      "Reframe slides 12-16 around net dollar retention (118%) and gross margin expansion.",
+      "Defer self-serve international localization expansion to Q1 roadmap.",
+      "Include customer cohort benchmarks requested by Finance Operations."
+    ],
+    "stakeholders": ["Sarah Jenkins (VP Product)", "Maya Rao (Lead Architect)", "Finance Ops"],
+    "next_milestone": "Final slide lock today at 11:30 AM"
+  },
+  {
+    "id": "mem-sync-engine",
+    "project": "Realtime Sync Engine",
+    "status": "On Track",
+    "updated_at": "Synced 28m ago",
+    "summary": "Low-latency WebSocket delta sync pipeline replacing 15-second polling across multi-tab command center sessions, with Firestore snapshot compatibility.",
+    "key_decisions": [
+      "Use idempotent cursor checkpoints so dropped mobile connections replay cleanly.",
+      "Enforce exponential backoff on 503 upstream spikes and cap batch fan-out at 50 events.",
+      "Ship behind feature flag 'ws_delta_v2' to 10% internal dogfood ring first."
+    ],
+    "stakeholders": ["Maya Rao (Lead Architect)", "Arjun Kapoor (Platform)", "Dev Engine"],
+    "next_milestone": "Merge PR #482 and circulate rollout brief by 5:30 PM"
+  },
+  {
+    "id": "mem-enterprise-pricing",
+    "project": "Enterprise Pricing Revamp",
+    "status": "1 Slipped Item",
+    "updated_at": "Synced 1h ago",
+    "summary": "Updated enterprise seat + pooled AI credit packaging with SOC2 compliance artifacts required by three late-stage procurement reviews.",
+    "key_decisions": [
+      "Bundle 25,000 monthly AI planning actions into the Enterprise Base tier.",
+      "Offer annual commit overage protection instead of hard mid-cycle throttling.",
+      "Complete OAuth service-account rotation runbook before security sign-off."
+    ],
+    "stakeholders": ["Finance Operations", "Security & Compliance", "Enterprise Sales"],
+    "next_milestone": "Finance tier sign-off today at 4:45 PM"
+  },
+  {
+    "id": "mem-design-system",
+    "project": "WorkPilot Design System",
+    "status": "Healthy",
+    "updated_at": "Synced 3h ago",
+    "summary": "Material-inspired soft-ergonomic UI specification pairing Plus Jakarta Sans headlines with Inter tabular controls, crisp slate dividers, and high-legibility focus blocks.",
+    "key_decisions": [
+      "Standardize primary CTAs and filter chips on pill geometry (9999px) with #1a73e8 fill.",
+      "Render calendar meetings in neutral stone (#f1f4fa) and AI focus blocks in tinted blue (#d8e2ff).",
+      "Keep frontend dependency-free in plain HTML, CSS, and vanilla JS for instant local startup."
+    ],
+    "stakeholders": ["Elena Lin (Design Lead)", "Kiran Patel (Frontend)"],
+    "next_milestone": "5:30 PM Design Critique walkthrough"
+  }
+]
